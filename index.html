@@ -1,0 +1,110 @@
+// App.jsx
+import React from "react";
+
+const BRAND_NAME = "92PAK PRO";
+const REGISTRATION_LINK = "http://www.92PAK.PRO/#/register?invitationCode=57541100086";
+const TELEGRAM_LINK = "https://t.me/tsgameofficials";
+const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb6OFx0BVJlCObtCGs1n";
+
+const GAME_LIST_1 = [
+  "https://i.postimg.cc/wBBFKyHk/DRAGON-TIGER.webp",
+  "https://i.postimg.cc/1tnHtk8n/AVIATOR.webp",
+  "https://i.postimg.cc/NM3xrdXN/MOTO-RACING.webp",
+  "https://i.postimg.cc/jqfcrrVB/5D.webp",
+  "https://i.postimg.cc/yYXTkX8P/DADU.webp",
+  "https://i.postimg.cc/CxhsDBZV/WINGO.webp",
+];
+
+const GAME_LIST_2 = [
+  "https://i.postimg.cc/YSV6Jddp/MAHJONG-2.webp",
+  "https://i.postimg.cc/ydZmB0G0/COCKTAIL.webp",
+  "https://i.postimg.cc/qqH87zfS/JILI.webp",
+  "https://i.postimg.cc/6qVC4tt3/STARLIGHT-PRINCESS.webp",
+  "https://i.postimg.cc/vHMrFgt6/ZEUS-SUPER-SCATTER.webp",
+  "https://i.postimg.cc/X78wVjs1/BONANZA.webp",
+];
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center p-4">
+      
+      {/* Header / Marquee */}
+      <div className="w-full max-w-4xl mb-6">
+        <div className="flex items-center gap-3 mb-2">
+          <img
+            src="https://i.postimg.cc/B6JbJYWc/Character-2.png"
+            alt="Logo"
+            className="h-10 w-10"
+          />
+          <h1 className="text-xl font-bold text-gradient bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">{BRAND_NAME}</h1>
+        </div>
+        <marquee className="text-gray-700 font-medium">
+          92PAK PRO: THE BEST AND MOST TRUSTED • Number One in Pakistan
+        </marquee>
+      </div>
+
+      {/* Banner */}
+      <div className="w-full max-w-4xl mb-6">
+        <a href={REGISTRATION_LINK} target="_blank" rel="noreferrer">
+          <img
+            src="https://i.postimg.cc/26sRTVmH/IMG-20251014-WA0122.jpg"
+            alt="92PAK Banner"
+            className="rounded-lg shadow-lg w-full hover:scale-105 transition-transform duration-300"
+          />
+        </a>
+      </div>
+
+      {/* CTA Buttons */}
+      <div className="flex flex-col sm:flex-row gap-4 mb-6">
+        <CTAButton href={REGISTRATION_LINK} text="🔥 REGISTRATION 🔥" />
+        <CTAButton href={WHATSAPP_LINK} text="🔥 WHATSAPP 🔥" />
+        <CTAButton href={TELEGRAM_LINK} text="🔥 TELEGRAM 🔥" />
+      </div>
+
+      {/* Game Sections */}
+      <GameSection title="Recommendation 92PAK" games={GAME_LIST_1} />
+      <GameSection title="Recommendation Top Game" games={GAME_LIST_2} />
+
+      {/* Footer */}
+      <footer className="mt-8 text-gray-500 text-sm text-center">
+        2025 {BRAND_NAME}.
+      </footer>
+    </div>
+  );
+}
+
+// CTA Button Component with gradient & hover animation
+function CTAButton({ href, text }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="relative inline-block px-6 py-3 font-semibold text-white bg-gradient-to-r from-red-500 via-pink-500 to-yellow-500 rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105 hover:brightness-110"
+    >
+      {text}
+    </a>
+  );
+}
+
+// Game Section Component with hover animation
+function GameSection({ title, games }) {
+  return (
+    <div className="w-full max-w-4xl mb-6">
+      <h2 className="text-lg font-bold mb-3">{title}</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        {games.map((src, index) => (
+          <a
+            key={index}
+            href="http://www.92PAK.PRO/#/register?invitationCode=57541100086"
+            target="_blank"
+            rel="noreferrer"
+            className="transform transition-transform duration-300 hover:scale-110"
+          >
+            <img src={src} alt="" className="rounded-lg shadow-sm" />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
